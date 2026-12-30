@@ -1,0 +1,20 @@
+{
+    "Naive Bayes": {
+        "accuracy": 0.9202350965575147,
+        "macro_precision": 0.9293853743853745,
+        "macro_recall": 0.7018140589569161,
+        "macro_f1": 0.7669595874678756
+    },
+    "Logistic Regression": {
+        "accuracy": 0.963056255247691,
+        "macro_precision": 0.8926387556359535,
+        "macro_recall": 0.8800179154736697,
+        "macro_f1": 0.8860588780208108
+    },
+    "Linear SVM": {
+        "accuracy": 0.964735516372796,
+        "macro_precision": 0.9065894345505786,
+        "macro_recall": 0.8715373774466698,
+        "macro_f1": 0.8877112816448886
+    }
+}
