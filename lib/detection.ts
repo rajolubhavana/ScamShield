@@ -688,10 +688,11 @@ function messageRecommendations(categories: Set<IndicatorCategory>, verdict: Ver
 /* ------------------------------------------------------------------ */
 
 export function analyzeUrl(rawUrl: string): AnalysisResult {
-  return analyzeUrlContent(rawUrl, 'url')
+  return analyzeUrlContent(rawUrl)
 }
 
-function analyzeUrlContent(rawUrl: string, kind: Extract<ScanType, 'url' | 'qr'>, extracted?: string): AnalysisResult {
+function analyzeUrlContent(rawUrl: string): AnalysisResult {
+  const kind: ScanType = 'url'
   const checks = inspectUrl(rawUrl)
   const normalized = rawUrl.trim()
   const score = clampScore(checks.reduce((total, check) => total + (check.status === 'pass' ? 0 : check.weight), 0))
@@ -745,7 +746,6 @@ function analyzeUrlContent(rawUrl: string, kind: Extract<ScanType, 'url' | 'qr'>
     indicators,
     checks,
     recommendations,
-    ...(extracted !== undefined ? { extracted: normalized } : {}),
     engine: 'demo-rules',
     analyzedAt: new Date().toISOString(),
   }
@@ -765,35 +765,12 @@ function classifyUrl(checks: UrlCheck[], verdict: Verdict): string {
   return verdict === 'malicious' ? 'Malicious URL' : 'Suspicious URL'
 }
 
-/* ------------------------------------------------------------------ */
-/* QR content routing                                                  */
-/* ------------------------------------------------------------------ */
-
-function looksLikeSingleUrl(value: string): boolean {
-  const trimmed = value.trim()
-  if (!trimmed || /\s/.test(trimmed)) return false
-  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed)) return true
-  return /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(trimmed)
-}
-
-export function analyzeQrContent(content: string): AnalysisResult {
-  const decoded = content.trim()
-  if (!decoded) throw new Error('EMPTY_TEXT')
-  if (looksLikeSingleUrl(decoded)) {
-    return analyzeUrlContent(decoded, 'qr', decoded)
-  }
-  const textResult = analyzeTextContent(decoded, 'screenshot', undefined, decoded)
-  return { ...textResult, kind: 'qr' }
-}
-
 export function analyzeDemo(kind: ScanType, text: string, source?: MessageSource): AnalysisResult {
   switch (kind) {
     case 'message':
       return analyzeMessage(text, source)
     case 'screenshot':
       return analyzeScreenshotText(text)
-    case 'qr':
-      return analyzeQrContent(text)
     case 'url':
       return analyzeUrl(text)
   }

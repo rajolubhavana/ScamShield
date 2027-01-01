@@ -1,3 +1,4 @@
+
 import {
   Bot,
   Globe,
@@ -5,7 +6,6 @@ import {
   LayoutDashboard,
   Link2,
   MessageSquareText,
-  QrCode,
   ScanText,
   Settings,
   type LucideIcon,
@@ -51,12 +51,6 @@ export const NAV_SECTIONS: NavSection[] = [
         description: 'Extract text from a screenshot and analyse it',
       },
       {
-        href: '/qr-scanner',
-        label: 'QR Scanner',
-        icon: QrCode,
-        description: 'Decode a QR image and check where it leads',
-      },
-      {
         href: '/url-checker',
         label: 'URL Checker',
         icon: Link2,
@@ -100,14 +94,23 @@ export const NAV_SECTIONS: NavSection[] = [
   },
 ]
 
-export const NAV_ITEMS: NavItem[] = NAV_SECTIONS.flatMap((section) => section.items)
+export const NAV_ITEMS: NavItem[] = NAV_SECTIONS.flatMap(
+  (section) => section.items
+)
 
-export function findNavLocation(pathname: string): { section: NavSection; item: NavItem } | null {
+export function findNavLocation(
+  pathname: string
+): { section: NavSection; item: NavItem } | null {
   for (const section of NAV_SECTIONS) {
     for (const item of section.items) {
-      const active = item.href === '/' ? pathname === '/' : pathname === item.href || pathname.startsWith(`${item.href}/`)
+      const active =
+        item.href === '/'
+          ? pathname === '/'
+          : pathname === item.href || pathname.startsWith(`${item.href}/`)
+
       if (active) return { section, item }
     }
   }
+
   return null
 }

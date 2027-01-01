@@ -1,4 +1,4 @@
-export type ScanType = 'message' | 'screenshot' | 'qr' | 'url'
+export type ScanType = 'message' | 'screenshot' | 'url'
 
 export type Verdict = 'safe' | 'suspicious' | 'malicious'
 

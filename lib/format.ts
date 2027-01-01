@@ -70,7 +70,6 @@ export const RISK_META: Record<
 export const SCAN_TYPE_LABEL: Record<ScanType, string> = {
   message: 'Message',
   screenshot: 'Screenshot',
-  qr: 'QR code',
   url: 'URL',
 }
 

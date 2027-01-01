@@ -36,7 +36,6 @@ export const API_ENDPOINTS: {
 }[] = [
   { kind: 'message', endpoint: '/v1/scan/message', body: '{ message }' },
   { kind: 'url', endpoint: '/v1/scan/url', body: '{ url }' },
-  { kind: 'qr', endpoint: '/v1/scan/qr', body: '{ content }' },
   { kind: 'screenshot', endpoint: '/v1/scan/screenshot', body: '{ text }' },
 ]
 
