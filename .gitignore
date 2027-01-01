@@ -30,3 +30,14 @@ pnpm-debug.log*
 .ruff_cache/
 .coverage
 htmlcov/
+# Local project data and generated files
+*.db
+*.bak
+*.tsbuildinfo
+/ScamShield/
+
+# Temporary code copies
+demo-data-copy.txt
+map-canvas-code.txt
+map-page.txt
+scam-map-code.txt
