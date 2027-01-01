@@ -380,13 +380,7 @@ export function SafetyAssistant() {
                 >
                   URL Checker
                 </Link>
-                <Link
-                  href="/qr-scanner"
-                  className="rounded-full border border-border/80 bg-secondary/50 px-3 py-1 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground focus-visible:ring-3 focus-visible:ring-primary/30 focus-visible:outline-none"
-                >
-                  QR Scanner
-                </Link>
-              </div>
+               </div>
             </CardContent>
           </Card>
         </div>

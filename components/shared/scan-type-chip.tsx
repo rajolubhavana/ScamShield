@@ -18,12 +18,6 @@ export const SCAN_TYPE_META: Record<
     iconClass: 'text-cyan',
     chipClass: 'border-cyan/25 bg-cyan/10',
   },
-  qr: {
-    label: 'QR code',
-    icon: QrCode,
-    iconClass: 'text-chart-5',
-    chipClass: 'border-chart-5/30 bg-chart-5/10',
-  },
   url: {
     label: 'URL',
     icon: Link2,

@@ -30,7 +30,6 @@ import { cn } from '@/lib/utils'
 const QUICK_HREFS = [
   '/message-scanner',
   '/screenshot-analyzer',
-  '/qr-scanner',
   '/url-checker',
   '/scam-map',
   '/assistant',

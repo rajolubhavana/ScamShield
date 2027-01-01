@@ -30,7 +30,6 @@ const RANGE_MS: Record<Exclude<RangeFilter, 'all'>, number> = {
 const TYPE_HREF: Record<ScanType, string> = {
   message: '/message-scanner',
   screenshot: '/screenshot-analyzer',
-  qr: '/qr-scanner',
   url: '/url-checker',
 }
 
@@ -171,7 +170,6 @@ export function ScanHistory() {
                 <option value="all">All scan types</option>
                 <option value="message">Message</option>
                 <option value="screenshot">Screenshot</option>
-                <option value="qr">QR code</option>
                 <option value="url">URL</option>
               </Select>
               <Select

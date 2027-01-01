@@ -57,18 +57,6 @@ A code gives a scammer a live login. The story around it — verifying a payment
 **Be wary of “recovery services”** that promise to get your money back for an upfront fee. They are often the same scammers calling again.`,
   },
   {
-    id: 'qr',
-    pattern: /\b(qr|qr code)\b/i,
-    reply: `**Check the destination before you trust the code.**
-
-- A QR code is just a link in disguise. Scammers stick them over legitimate codes on parking meters, posters and restaurant tables, or send them in messages.
-- Point your phone camera at the code and read the URL preview before opening anything. Be suspicious of shortened links, unusual endings like .top or .xyz, and addresses that imitate a brand.
-- Never enter card details or passwords on a page opened from a QR code you didn’t expect.
-- For payments, confirm the payee name and amount with the business directly.
-
-You can upload the QR image to ScamShield’s QR Scanner to decode it safely and see its risk checks.`,
-  },
-  {
     id: 'website',
     pattern: /\b(fake website|website|web site|url|domain|site)\b/i,
     reply: `**Signals a site may be fake**

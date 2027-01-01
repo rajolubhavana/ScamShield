@@ -38,7 +38,7 @@ function isScanRecord(value: unknown): value is ScanRecord {
     typeof record.createdAt === 'string' &&
     typeof record.score === 'number' &&
     typeof record.classification === 'string' &&
-    ['message', 'screenshot', 'qr', 'url'].includes(record.type as string) &&
+    ['message', 'screenshot','url'].includes(record.type as string) &&
     ['safe', 'suspicious', 'malicious'].includes(record.verdict as string) &&
     ['low', 'medium', 'high'].includes(record.riskLevel as string)
   )

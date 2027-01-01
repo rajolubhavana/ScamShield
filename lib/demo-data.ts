@@ -82,21 +82,6 @@ export interface ImageSample {
   hint: string
 }
 
-export const QR_SAMPLES: ImageSample[] = [
-  {
-    id: 'qr-phishing',
-    label: 'Parcel fee QR',
-    src: '/samples/qr-sample-phishing.png',
-    hint: 'Encodes a lookalike delivery-fee link',
-  },
-  {
-    id: 'qr-safe',
-    label: 'Safety advisory QR',
-    src: '/samples/qr-sample-safe.png',
-    hint: 'Encodes a government advisory page',
-  },
-]
-
 export const SCREENSHOT_SAMPLES: ImageSample[] = [
   {
     id: 'shot-scam',
@@ -125,7 +110,7 @@ const HISTORY_SEEDS: { minutesAgo: number; type: ScanType; source?: MessageSourc
       'USPS: Your parcel is held at our depot due to an unpaid shipping fee of $2.15. Pay now within 24 hours at http://usps-redelivery.top/pay or your package will be returned to sender.',
   },
   { minutesAgo: 74, type: 'url', content: 'https://www.cisa.gov/secure-our-world' },
-  { minutesAgo: 190, type: 'qr', content: 'http://usps-redelivery.top/pay?id=8842' },
+
   {
     minutesAgo: 320,
     type: 'message',
