@@ -1,7 +1,8 @@
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI
 from api.message_scanner import router as message_router
-
+from api.reports import router as reports_router
+from database import Base, engine
 app = FastAPI(
     title="ScamShield API",
     description="AI-Powered Digital Fraud Detection Platform",
@@ -12,7 +13,9 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:3000",
-        "http://127.0.0.1:3000"
+        "http://127.0.0.1:3000",
+        "http://localhost:3001",
+        "http://127.0.0.1:3001"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -37,3 +40,5 @@ def health_check():
 
 
 app.include_router(message_router)
+Base.metadata.create_all(bind=engine)
+app.include_router(reports_router)

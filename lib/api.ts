@@ -8,19 +8,13 @@ import type {
 } from './types'
 
 /**
- * Analysis adapter.
+ * ScamShield API adapter.
  *
- * Demo mode (default):
- * Uses deterministic rule checks in the browser.
+ * Message Scanner and Screenshot Analyzer:
+ * Use the trained FastAPI ML model when configured.
  *
- * FastAPI mode:
- * Uses the actual backend for message classification.
- *
- * Message endpoint:
- * POST {base}/v1/scan/message
- * Request: { "message": string }
- *
- * Other scan types currently use demo mode.
+ * URL Checker and other scanners:
+ * Continue using the existing demo engine.
  */
 
 const RAW_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? ''
@@ -77,9 +71,18 @@ function assertUsableInput(kind: ScanType, value: string) {
   }
 }
 
+/**
+ * Send message or screenshot text to the FastAPI ML backend.
+ *
+ * The existing backend message endpoint accepts:
+ * { message: string }
+ *
+ * Screenshot OCR text is also sent through this endpoint.
+ */
 async function requestBackend(
   text: string,
   source?: MessageSource,
+  kind: ScanType = 'message',
 ): Promise<AnalysisResult> {
   const controller = new AbortController()
 
@@ -103,7 +106,14 @@ async function requestBackend(
         signal: controller.signal,
       },
     )
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.name === 'AbortError') {
+      throw new AnalysisError(
+        'The backend request timed out. Please try again.',
+        true,
+      )
+    }
+
     throw new AnalysisError(
       'Could not reach the FastAPI backend. Check that it is running.',
       true,
@@ -127,7 +137,7 @@ async function requestBackend(
 
   const classification = String(
     payload.classification ?? '',
-  ).toLowerCase()
+  ).trim().toLowerCase()
 
   const resultMap = {
     normal: {
@@ -149,7 +159,8 @@ async function requestBackend(
 
   if (!mapped) {
     throw new AnalysisError(
-      'Unknown classification received from backend.',
+      `Unknown classification received from backend: ${classification || 'empty response'}`,
+      true,
     )
   }
 
@@ -160,16 +171,16 @@ async function requestBackend(
     : []
 
   return {
-    kind: 'message',
+    kind,
     verdict: mapped.verdict,
     classification: classification.toUpperCase(),
     riskLevel: mapped.riskLevel,
-    summary: `The trained machine learning model classified this message as ${classification}. This prediction is not a guarantee of safety.`,
+    summary: `The trained machine learning model classified this ${kind === 'screenshot' ? 'screenshot text' : 'message'} as ${classification}. This prediction is not a guarantee of safety.`,
     indicators: [],
     features,
     recommendations: [
       payload.recommendation ??
-        'Exercise caution with unexpected messages.',
+        'Exercise caution with unexpected messages. Never share OTPs, passwords or banking details.',
     ],
     source,
     engine: 'fastapi',
@@ -199,15 +210,26 @@ export async function analyze(
     )
   }
 
-  // Use the actual FastAPI ML model for message scanning.
-  if (IS_BACKEND_CONFIGURED && kind === 'message') {
-    return requestBackend(text, source)
+  /**
+   * Use the actual trained ML model for:
+   * 1. Message Scanner
+   * 2. Screenshot Analyzer
+   *
+   * Screenshot OCR text is passed to the same
+   * message classification endpoint.
+   */
+  if (
+    IS_BACKEND_CONFIGURED &&
+    (kind === 'message' || kind === 'screenshot')
+  ) {
+    return requestBackend(text, source, kind)
   }
 
-  // Other scan types currently use the demo engine.
+  /**
+   * Other scanners continue using demo mode.
+   */
   assertUsableInput(kind, text)
 
-  // Brief visible latency for demo mode.
   await delay(650 + Math.floor(Math.random() * 450))
 
   try {
