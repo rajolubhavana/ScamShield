@@ -1,4 +1,4 @@
-
+﻿
 'use client'
 
 import dynamic from 'next/dynamic'
@@ -124,7 +124,7 @@ export function ScamMap() {
         eyebrow="India Intelligence"
         title="India Scam Alert Map"
         description="Explore official NCRB cybercrime statistics and community-submitted ScamShield reports across Indian states and union territories."
-        actions={<Badge tone="cyan">India · 36 States & UTs</Badge>}
+        actions={<Badge tone="cyan">India ┬╖ 36 States & UTs</Badge>}
       />
 
       <section
@@ -134,7 +134,7 @@ export function ScamMap() {
         <StatCard
           label="Official cybercrime cases"
           value={totalOfficialCases.toLocaleString('en-IN')}
-          hint="NCRB registered cases · 2024"
+          hint="NCRB registered cases ┬╖ 2024"
           icon={Radar}
           tone="primary"
         />
@@ -157,7 +157,7 @@ export function ScamMap() {
 
         <StatCard
           label="Highest official count"
-          value={topOfficialState?.state ?? '—'}
+          value={topOfficialState?.state ?? 'ΓÇö'}
           hint={`${topOfficialState?.officialCases?.toLocaleString('en-IN') ?? 0} registered cases in 2024`}
           icon={Radar}
           tone="warning"
@@ -238,7 +238,7 @@ export function ScamMap() {
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <div className="rounded-xl border border-border/60 bg-secondary/30 p-3">
                     <p className="text-xs text-muted-foreground">
-                      NCRB registered cases · 2024
+                      NCRB registered cases ┬╖ 2024
                     </p>
                     <p className="mt-1 font-mono text-xl font-semibold">
                       {(selected.officialCases ?? 0).toLocaleString('en-IN')}
